@@ -566,9 +566,14 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 	}
 	#wrap .post-profil-custom.tls-colle .tls-miniprofil-liens { display: none; }
 	#wrap .post-profil-custom.tls-colle .post-author { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; min-width: 0; }
-	#wrap .post-profil-custom.tls-colle .post-author-name { font-size: 18px; }
-	#wrap .post-profil-custom.tls-colle .post-author-title { min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-	#wrap .post-profil-custom.tls-colle .post-author-name,
+	/* Colonne de droite (faction) à sa taille, la gauche prend le reste :
+	   un nom long ne pousse plus la pastille hors du cadre. */
+	#wrap .post-body > .post-profil-custom.tls-colle { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+	#wrap .post-profil-custom.tls-colle .tls-miniprofil { min-width: 0; }
+	/* Titre masqué une fois collé (il était coupé en « ADM… ») ; le nom se
+	   raccourcit avec « … » s'il manque de place, les rangs restent entiers. */
+	#wrap .post-profil-custom.tls-colle .post-author-title { display: none; }
+	#wrap .post-profil-custom.tls-colle .post-author-name { flex: 0 1 auto; min-width: 0; overflow: hidden; font-size: 18px; white-space: nowrap; text-overflow: ellipsis; }
 	#wrap .post-profil-custom.tls-colle .post-author .tls-rang { flex: none; }
 	#wrap .post-profil-custom.tls-colle .post-author .tls-rang { margin-top: 0; }
 }
