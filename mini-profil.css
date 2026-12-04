@@ -672,3 +672,46 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 #block-online:has(.container:hover [style*="ff6f00" i]) .block-online-now .usr_grp_clr[style*="ff6f00" i] {
 	text-shadow: 0 0 10px color-mix(in srgb, var(--fac-survol) 60%, transparent);
 }
+
+/* =====================================================================
+  15. GUIRLANDE DE NOËL SOUS LE MENU (ordinateur seulement)
+   Deux pseudo-éléments accrochés au menu fixe, qui suivent donc le
+   défilement : ::before = le fil en festons, ::after = les ampoules
+   (culot, reflet, halo) aux couleurs des factions. Les ampoules se
+   balancent au défilement grâce au petit script « Guirlande », qui
+   règle --tls-balance. Sans le script, elles restent simplement droites.
+   À retirer après les fêtes (cette section + le script).
+   ===================================================================== */
+@media (min-width: 961px) {
+	body > header::before,
+	body > header::after {
+		content: "";
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		pointer-events: none;
+	}
+	/* Le fil */
+	body > header::before {
+		height: 12px;
+		background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='12'><path d='M0 1Q30 15 60 1' fill='none' stroke='white' stroke-opacity='.3'/></svg>") 0 0 / 60px 12px;
+	}
+	/* Les ampoules : penchées par --tls-balance (script « Guirlande ») */
+	body > header::after {
+		height: 22px;
+		background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='22'><rect x='28.2' y='7.5' width='3.6' height='3.2' rx='.7' fill='%238d939a'/><ellipse cx='30' cy='15' rx='3.2' ry='4.6' fill='%239f6bff'/><ellipse cx='29' cy='13.4' rx='.9' ry='1.6' fill='white' fill-opacity='.65'/><rect x='88.2' y='7.5' width='3.6' height='3.2' rx='.7' fill='%238d939a'/><ellipse cx='90' cy='15' rx='3.2' ry='4.6' fill='%235492f0'/><ellipse cx='89' cy='13.4' rx='.9' ry='1.6' fill='white' fill-opacity='.65'/><rect x='148.2' y='7.5' width='3.6' height='3.2' rx='.7' fill='%238d939a'/><ellipse cx='150' cy='15' rx='3.2' ry='4.6' fill='%23ff3b3b'/><ellipse cx='149' cy='13.4' rx='.9' ry='1.6' fill='white' fill-opacity='.65'/><rect x='208.2' y='7.5' width='3.6' height='3.2' rx='.7' fill='%238d939a'/><ellipse cx='210' cy='15' rx='3.2' ry='4.6' fill='%23ff8a1f'/><ellipse cx='209' cy='13.4' rx='.9' ry='1.6' fill='white' fill-opacity='.65'/><rect x='268.2' y='7.5' width='3.6' height='3.2' rx='.7' fill='%238d939a'/><ellipse cx='270' cy='15' rx='3.2' ry='4.6' fill='%234fc27a'/><ellipse cx='269' cy='13.4' rx='.9' ry='1.6' fill='white' fill-opacity='.65'/></svg>") 0 0 / 300px 22px;
+		transform: skewX(var(--tls-balance, 0deg));
+		transform-origin: 0 8px;
+		filter: drop-shadow(0 0 3px rgba(255, 255, 255, .3));
+		opacity: .9;
+	}
+}
+
+/* =====================================================================
+  16. BARRE DE CHANGEMENT DE COMPTE AU-DESSUS DES MESSAGES
+   Les messages ont un z-index de 500, la barre n'en avait que 100-150 :
+   en mobile elle passait sous le texte au défilement. Reste sous le
+   menu du haut et ses sous-menus (10000).
+   ===================================================================== */
+#switcheroo { z-index: 9000; }
