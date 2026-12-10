@@ -715,3 +715,5 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
    menu du haut et ses sous-menus (10000).
    ===================================================================== */
 #switcheroo { z-index: 9000; }
+/* Les flèches haut/bas (script « bouhautbas ») restent au-dessus de la barre */
+body .bouhautbas { z-index: 9001; }
